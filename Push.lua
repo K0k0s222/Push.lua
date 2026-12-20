@@ -782,7 +782,7 @@ if input.KeyCode == Enum.KeyCode.Space and vertDir == 1 then vertDir = 0
 elseif input.KeyCode == Enum.KeyCode.LeftControl and vertDir == -1 then vertDir = 0
 end
 end)
--- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ (С ПОЛНОЙ ССЫЛКОЙ И ОЖИДАНИЕМ ПЕРСОНАЖА)
+-- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ
 task.spawn(function()
 	local char = LP.Character or LP.CharacterAdded:Wait()
 	char:WaitForChild("Humanoid", 10)
