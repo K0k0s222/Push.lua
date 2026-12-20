@@ -784,4 +784,4 @@ end
 end)
 -- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ
     getgenv().bundle = "228580670335312"
-	local url = "https://githubusercontent.com" .. "Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"))()
