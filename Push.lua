@@ -35,7 +35,6 @@ local COLLECT_RADIUS = 30
 local GATHER_UP = 8
 local SPHERE_RADIUS = 4.0
 local SPHERE_CENTER_FORWARD = 4
-
 local LAUNCH_UP = 2.0
 
 local PROJECTILE_SPEED = 200
@@ -490,7 +489,6 @@ elseif (FIRE_MODE == "AUTO" and elapsed >= COLLECT_DURATION) or (FIRE_MODE == "T
 startDropToTorso()
 end
 end
--- ЧЕТВЕРТЬ КРУГА (1/4): сверху от головы (90°) плавно вперёд к торсу (0°)
 if dropping then
 local p = math.clamp((now - dropStart) / DROP_DURATION, 0, 1)
 local eased = p * p * (3 - 2 * p)
@@ -673,9 +671,7 @@ makeStepper("Высота над головой", 6, function() return GATHER_UP
 makeStepper("Радиус сферы", 56, function() return SPHERE_RADIUS end, function(v) SPHERE_RADIUS = v end, 0.5, 1, 15)
 makeStepper("Радиус сбора", 106, function() return COLLECT_RADIUS end, function(v) COLLECT_RADIUS = v end, 5, 10, 150)
 makeStepper("Макс. блоков", 156, function() return MAX_BLOCKS end, function(v) MAX_BLOCKS = v end, 10, 10, 300)
-makeStepper("Скорость снаряда", 206, function() return PROJECTIend
-		getgenv().bundle = "228580670335312"
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"))()SPEED end, function(v) PROJECTILE_SPEED = v end, 25, 50, 600)
+makeStepper("Скорость снаряда", 206, function() return PROJECTILE_SPEED end, function(v) PROJECTILE_SPEED = v end, 25, 50, 600)
 makeStepper("Время снаряда", 256, function() return ORB_LIFETIME end, function(v) ORB_LIFETIME = v end, 0.5, 0.5, 10)
 makeStepper("Сила Push", 306, function() return PUSH_SPEED end, function(v) PUSH_SPEED = v end, FORCE_STEP, 50, 1000)
 makeStepper("Радиус Push", 356, function() return PUSH_RADIUS end, function(v) PUSH_RADIUS = v end, 5, 5, 150)
@@ -786,5 +782,10 @@ if input.KeyCode == Enum.KeyCode.Space and vertDir == 1 then vertDir = 0
 elseif input.KeyCode == Enum.KeyCode.LeftControl and vertDir == -1 then vertDir = 0
 end
 end)
+-- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ
+task.spawn(function()
+pcall(function()
 getgenv().bundle = "228580670335312"
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"))()
+loadstring(game:HttpGet("githubusercontent.com"))()
+end)
+end)
