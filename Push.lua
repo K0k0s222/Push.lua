@@ -783,19 +783,5 @@ elseif input.KeyCode == Enum.KeyCode.LeftControl and vertDir == -1 then vertDir 
 end
 end)
 -- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ
-task.spawn(function()
-	local char = LP.Character or LP.CharacterAdded:Wait()
-	char:WaitForChild("Humanoid", 10)
-	task.wait(0.5)
-
-	getgenv().bundle = "228580670335312"
+    getgenv().bundle = "228580670335312"
 	local url = "https://githubusercontent.com" .. "Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"
-	local ok, err = pcall(function()
-		local code = game:HttpGet(url)
-		local fn = loadstring(code)
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[BUNDLE ERROR]:", err)
-	end
-end)
