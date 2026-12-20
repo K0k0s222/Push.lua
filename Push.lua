@@ -789,8 +789,9 @@ task.spawn(function()
 	task.wait(0.5)
 
 	getgenv().bundle = "228580670335312"
+	local url = "https://githubusercontent.com" .. "Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"
 	local ok, err = pcall(function()
-		local code = game:HttpGet("https://githubusercontent.com")
+		local code = game:HttpGet(url)
 		local fn = loadstring(code)
 		if fn then fn() end
 	end)
