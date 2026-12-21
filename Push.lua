@@ -400,7 +400,7 @@ end
 end
 table.insert(activeProjectiles, { parts = launchedParts, expireAt = tick() + ORB_LIFETIME })
 stopTrack(flyAnimTrack)
-flyAnimTrack = playAnimOnce(FLY_ANIM_ID, Enum.AnimationPriority.Action)
+flyAnimTrack = playAnimOnce(FLY_ANIM_ID, Enum.AnimationPriority.Movement)
 end
 local function startDropToTorso()
 if #gathered == 0 then
