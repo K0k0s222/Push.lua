@@ -253,7 +253,7 @@ local function playAnimFrozen(animId, priority)
 		track.Looped = true
 		track.Priority = priority or Enum.AnimationPriority.Action
 		track:Play(0, 1, 1)
-		track.TimePosition = 0.3
+		track.TimePosition = 0.25
 		track:AdjustSpeed(0)
 		return track
 	end
