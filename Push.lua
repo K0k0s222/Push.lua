@@ -39,7 +39,7 @@ local LAUNCH_UP = 2.0
 
 local PROJECTILE_SPEED = 200
 local ORB_LIFETIME = 2.0
-local COLLECT_ANIM_ID = 119810242619496
+local COLLECT_ANIM_ID = 698251653
 local FLY_ANIM_ID = 117109033987830
 
 local ATTRACTION = 18
@@ -230,6 +230,36 @@ local function playAnimOnce(animId, priority)
 	return nil
 end
 
+local function playAnimFrozen(animId, priority)
+	local hum = getHum()
+	if not hum then return nil end
+
+	local finalId = "rbxassetid://" .. tostring(animId)
+	local ok, res = pcall(function() return game:GetObjects(finalId) end)
+	if ok and res and #res > 0 then
+		local obj = res[1]
+		if typeof(obj) == "Instance" and obj:IsA("Animation") and obj.AnimationId ~= "" then
+			finalId = obj.AnimationId
+		else
+			local foundAnim = obj:FindFirstChildWhichIsA("Animation", true)
+			if foundAnim and foundAnim.AnimationId ~= "" then finalId = foundAnim.AnimationId end
+		end
+	end
+
+	local anim = Instance.new("Animation")
+	anim.AnimationId = finalId
+	local sOk, track = pcall(function() return hum:LoadAnimation(anim) end)
+	if sOk and track then
+		track.Looped = true
+		track.Priority = priority or Enum.AnimationPriority.Action
+		track:Play(0, 1, 1)
+		track.TimePosition = 0.3
+		track:AdjustSpeed(0)
+		return track
+	end
+	return nil
+end
+
 -- ПОЛЁТ
 local function disableFallStates(hum)
 	if not hum then return end
@@ -306,37 +336,34 @@ local function stopFly()
 	flying, vertDir = false, 0
 	if mobileFlyFrame then mobileFlyFrame.Visible = false end
 	if flyBV then flyBV:Destroy() flyBV = nil end
-	if flyBG then flyBG:Destroy() flyBG = nil end
-
-	local hum = getHum()
-	if hum then
-		restoreFallStates(hum)
-		hum.WalkSpeed, hum.JumpPower, hum.JumpHeight, hum.AutoRotate = savedWalkSpeed, savedJumpPower, savedJumpHeight, savedAutoRotate
-		pcall(function() hum:ChangeState(Enum.HumanoidStateType.Running) end)
-	end
+if flyBG then flyBG:Destroy() flyBG = nil end
+local hum = getHum()
+if hum then
+restoreFallStates(hum)
+hum.WalkSpeed, hum.JumpPower, hum.JumpHeight, hum.AutoRotate = savedWalkSpeed, savedJumpPower, savedJumpHeight, savedAutoRotate
+pcall(function() hum:ChangeState(Enum.HumanoidStateType.Running) end)
 end
-
+end
 -- PUSH
 local function triggerPush()
-	local now = tick()
-	if now < pushCooldownUntil then return end
-	pushCooldownUntil = now + PUSH_COOLDOWN
-	stopTrack(pushAnimTrack)
-	pushAnimTrack = playAnimOnce(ANIM_ID, Enum.AnimationPriority.Action)
-
-	local hrp = getHRP()
-	if not hrp then return end
-	local center = hrp.Position
-	for _, part in ipairs(collectNearbyParts(center, PUSH_RADIUS, false)) do
-		cleanPart(part)
-		task.spawn(function()
-			for _ = 1, 5 do
-				pcall(function() part:SetNetworkOwner(LP) end)
-				task.wait(0.05)
-				local ok, owner = pcall(function() return part:GetNetworkOwner() end)
-				if ok and owner == LP then break end
-			end
-		end)
+local now = tick()
+if now < pushCooldownUntil then return end
+pushCooldownUntil = now + PUSH_COOLDOWN
+stopTrack(pushAnimTrack)
+pushAnimTrack = playAnimOnce(ANIM_ID, Enum.AnimationPriority.Action)
+local hrp = getHRP()
+if not hrp then return end
+local center = hrp.Position
+for _, part in ipairs(collectNearbyParts(center, PUSH_RADIUS, false)) do
+cleanPart(part)
+task.spawn(function()
+for _ = 1, 5 do
+pcall(function() part:SetNetworkOwner(LP) end)
+task.wait(0.05)
+local ok, owner = pcall(function() return part:GetNetworkOwner() end)
+if ok and owner == LP then break end
+end
+end)
 local dir = part.Position - center
 local dist = dir.Magnitude
 if dist < 0.1 then dir = Vector3.new(math.random(-1, 1), 1, math.random(-1, 1)) dist = 1 end
@@ -430,7 +457,7 @@ if not hrp then collecting = false return end
 local parts = collectNearbyParts(hrp.Position, COLLECT_RADIUS, true)
 if #parts == 0 then collecting = false attackCooldownUntil = now + 0.3 return end
 stopTrack(collectAnimTrack)
-collectAnimTrack = playAnimOnce(COLLECT_ANIM_ID, Enum.AnimationPriority.Action)
+collectAnimTrack = playAnimFrozen(COLLECT_ANIM_ID, Enum.AnimationPriority.Action)
 for _, part in ipairs(parts) do
 applyPhysics(part)
 table.insert(gathered, part)
@@ -783,5 +810,5 @@ elseif input.KeyCode == Enum.KeyCode.LeftControl and vertDir == -1 then vertDir 
 end
 end)
 -- ЗАПУСК BUNDLE В ИЗОЛИРОВАННОМ ПОТОКЕ
-    getgenv().bundle = "228580670335312"
+getgenv().bundle = "228580670335312"
 loadstring(game:HttpGet("https://raw.githubusercontent.com/Bac0nHck/Scripts/refs/heads/main/InstantBundle.lua"))()
